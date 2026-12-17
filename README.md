@@ -14,7 +14,19 @@
 
 仅在允许访问 GitHub 且已获该私有仓库读取权限的环境操作。使用获准的身份验证方式，不在地址、命令或文档中写入令牌或密码。遇到访问限制请停止，按内部流程处理。
 
-在 GitHub 仓库页选择 **Code → HTTPS**，复制不含凭据的克隆地址。在希望存放资料的父目录打开 PowerShell，执行以下命令。目录名已存在时请先确认，避免覆盖其他工作。
+在 GitHub 仓库页选择 **Code → HTTPS**，复制不含凭据的克隆地址。在希望存放资料的父目录选择下面一组命令，出现提示后粘贴地址并回车。已有 `GuardVisionNotes` 克隆时，请直接看“以后更新”。
+
+### Linux shell
+
+```sh
+printf '请粘贴仓库的 HTTPS 克隆地址并回车 ' &&
+  IFS= read -r repo_url &&
+  git clone --single-branch --branch main "$repo_url" GuardVisionNotes &&
+  cd GuardVisionNotes &&
+  git log -1 --oneline
+```
+
+### Windows PowerShell
 
 ```powershell
 $repoUrl = Read-Host "请粘贴仓库的 HTTPS 克隆地址"
@@ -25,9 +37,9 @@ git log -1 --oneline
 
 ## 以后更新
 
-在已有的 `GuardVisionNotes` 目录内打开 PowerShell。先用 `git status --short` 检查本地改动。无输出时执行以下命令。
+Linux shell 和 Windows PowerShell 通用。在已有的 `GuardVisionNotes` 目录内用 `git status --short` 检查本地改动。无输出时执行以下命令。
 
-```powershell
+```sh
 git pull --ff-only
 git log -1 --oneline
 ```
