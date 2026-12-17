@@ -1,0 +1,7 @@
+# 默认忽略所有新增内容，只允许这五份资料。已跟踪文件的改动仍会被 Git 看到。
+/*
+!/.gitignore
+!/README.md
+!/01-detection.md
+!/02-rtsp.md
+!/03-records.md
